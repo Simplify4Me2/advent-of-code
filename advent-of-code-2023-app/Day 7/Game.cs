@@ -98,8 +98,10 @@ public enum CardDeck
 
 public class HandComparer : IComparer<IHand>
 {
-    public int Compare(IHand x, IHand y)
+    public int Compare(IHand? x, IHand? y)
     {
+        if (x == null || y == null) return 0;
+
         if (x.Rank > y.Rank) return 1;
         if (x.Rank < y.Rank) return -1;
         if (x.Rank == y.Rank)
@@ -155,8 +157,10 @@ public class HandComparer : IComparer<IHand>
 
 public class HandComparerJokerIsWild : IComparer<IHand>
 {
-    public int Compare(IHand x, IHand y)
+    public int Compare(IHand? x, IHand? y)
     {
+        if (x == null || y == null) return 0;
+
         if (x.Rank > y.Rank) return 1;
         if (x.Rank < y.Rank) return -1;
         if (x.Rank == y.Rank)

@@ -48,7 +48,12 @@
 
                 PuzzleInput input = new(rules, updates);
 
-                Console.WriteLine($"The sum of the middle page number from the correctly-ordered updates is: {input.SumOfCorrectlyOrderedUpdates}");
+                //int result = input.ValidUpdates.Sum(update => update.MiddleNumber);
+                //Console.WriteLine($"The sum of the middle page number from the correctly-ordered updates is: {result}");
+
+                int result = input.InvalidUpdates.Select(update => update.OrderBy(rules)).Sum(update => update.MiddleNumber);
+                Console.WriteLine($"The sum of the middle page number from the incorrectly-ordered updates is: {result}");
+
 
                 Console.ReadLine();
             }

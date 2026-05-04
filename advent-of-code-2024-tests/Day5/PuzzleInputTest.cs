@@ -12,7 +12,9 @@ namespace advent_of_code_2024_tests.Day5
 
             PuzzleInput input = new([rule], [update]);
 
-            Assert.Equal(61, input.SumOfCorrectlyOrderedUpdates);
+
+
+            Assert.Equal(61, input.ValidUpdates.Sum(update => update.MiddleNumber));
         }
     }
 }

@@ -3,9 +3,9 @@ namespace advent_of_code.Day_7;
 
 public class PlayingCards(char[] cards, int bid) : IHand
 {
-    public char[] Cards { get; } = cards;
+    public char[] Cards { get; } = [.. cards];
     public int Bid { get; } = bid;
-    public Rank Rank => DetermineRank(cards);
+    public Rank Rank => DetermineRank(Cards);
 
     private static Rank DetermineRank(char[] cards)
     {
