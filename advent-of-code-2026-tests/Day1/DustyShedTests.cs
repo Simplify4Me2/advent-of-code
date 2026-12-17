@@ -1,6 +1,6 @@
 ﻿using advent_of_code_2026_app.Day1;
 
-namespace advent_of_code_2026_tests;
+namespace advent_of_code_2026_tests.Day1;
 
 public class DustyShedTests
 {
@@ -21,7 +21,7 @@ public class DustyShedTests
     {
         var input = new[] { 57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76 };
 
-        var result = DustyShed.ExctractLeastCommonIDsMultiplied(_input);
+        var result = DustyShed.ExtractLeastCommonIDsMultiplied(_input);
 
         Assert.Equal(45 * 78 * 55, result);
     }
