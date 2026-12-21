@@ -6,31 +6,31 @@ public class FulminatingFarmlandTests
 {
     private static readonly string _waypoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
 
-    [Fact]
-    public void FulminatingFarmland_Waypoints_ToArray()
+    [Theory]
+    [InlineData('o', 0, 1)]
+    [InlineData('b', 1, 3)]
+    [InlineData('b', 4, 6)]
+    [InlineData('v', 10, 1)]
+    [InlineData('b', 11, 5)]
+    public void FulminatingFarmland_FindTraveledDistance(char instruction, int stepCount, int expected)
     {
-        var result = FulminatingFarmland.WaypointsToArray(_waypoints);
-        Assert.Equal(48, result.Length);
-        Assert.Equal("r", result[0]);
-        Assert.Equal("o", result[1]);
-        Assert.Equal("y", result[2]);
-        Assert.Equal("g", result[3]);
-        Assert.Equal("b", result[4]);
-        Assert.Equal("v", result[5]);
-        Assert.Equal("r", result[6]);
-        Assert.Equal("o", result[7]);
+        var fulminatingFarmland = new FulminatingFarmland(_waypoints);
+
+        int result = fulminatingFarmland.FindTraveledDistance(instruction, stepCount);
+        Assert.Equal(expected, result);
     }
 
     [Theory]
+    [InlineData("o", 1)]
     [InlineData("obbvb", 16)]
     [InlineData("roygbv", 11)]
     [InlineData("vbgyor", 30)]
     [InlineData("vvvvvv", 35)]
-    public void FulminatingFarmland_CalculateDistance(string program, int expected)
+    public void FulminatingFarmland_CalculateTotalDistance(string program, int expected)
     {
         var fulminatingFarmland = new FulminatingFarmland(_waypoints);
 
-        var result = fulminatingFarmland.CalculateDistance(program);
+        var result = fulminatingFarmland.CalculateTotalDistance(program);
 
         Assert.Equal(expected, result);
     }

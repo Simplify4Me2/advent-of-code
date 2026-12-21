@@ -2,50 +2,100 @@
 
 public class FulminatingFarmland(string waypoints)
 {
-    public static string[] WaypointsToArray(string waypoints)
+    public int CalculateTotalDistance(string program)
     {
-        var result = new string[48];
-        for (int i = 0; i < 48; i++)
+        int stepCount = 0;
+
+        foreach (var instruction in program)
         {
-            result[i] = waypoints.Substring(i, 1);
+            stepCount += FindTraveledDistance(instruction, stepCount);
         }
-        return result;
+
+        return stepCount;
+
+        //char programChar = program[0];
+
+        //string waypointsTemp = waypoints;
+
+        //foreach (var color in program)
+        //{
+        //    try
+        //    {
+        //        int nextWaypointIndex = waypointsTemp.IndexOf(programChar, stepCount);
+        //        stepCount += (nextWaypointIndex - stepCount);
+        //    }
+        //    catch (ArgumentOutOfRangeException ex)
+        //    {
+        //        waypointsTemp += waypoints;
+
+        //        int nextWaypointIndex = waypointsTemp.IndexOf(programChar, stepCount);
+
+        //        stepCount += (nextWaypointIndex - stepCount);
+        //    }
+        //}
+
+        //return stepCount;
+
+
+        //for (int i = 0; i < program.Length; i++)
+        //{
+        //    char programChar = program[i];
+        //    //int nextWaypointIndex = waypoints.IndexOf(programChar, 0);
+
+        //    //int distanceToNextWaypoint = nextWaypointIndex - i;
+
+
+
+        //    for (int j = 0; j < waypoints.Length; j++)
+        //    {
+        //        stepCount++;
+        //        char currentWaypoint = waypoints[j];
+
+        //        if (programChar == currentWaypoint)
+        //        {
+        //            totalDistance += stepCount;
+        //            stepCount = 0;
+        //            program = waypoints.Remove(0, i + 1);
+        //            break; 
+        //        }
+        //    }
+        //}
+
+        //for (int i = 0; i < waypoints.Length; i++)
+        //{
+        //    char currentWaypoint = waypointsArray[i];
+        //    for (int j = 0; j < program.Length; j++)
+        //    {
+        //        stepCount++;
+        //        if (program[j] == currentWaypoint)
+        //        {
+        //            totalDistance += stepCount;
+        //            stepCount = 0;
+        //        }
+        //    }
+        //}
+
+        //return totalDistance;
     }
 
-    public int CalculateDistance(string program)
+    public int FindTraveledDistance(char instruction, int stepCount)
     {
-        throw new NotImplementedException();
+        int distance = waypoints.IndexOf(instruction, stepCount) - stepCount;
+
+        if (distance <= 0)
+        {
+            stepCount++;
+            distance = waypoints.IndexOf(instruction, stepCount) - stepCount;
+            distance++;
+        }
+
+        return distance;
     }
 
     public string ReadProgram()
     {
-        string? line;
-        List<int> input = new List<int>();
-        try
-        {
-            StreamReader sr = new("D:\\Git\\advent-of-code\\advent-of-code-2026-app\\Day1\\input.txt");
-            line = sr.ReadLine();
+        var path = Path.Combine(AppContext.BaseDirectory, "Day2", "program.txt");
 
-            while (line != null)
-            {
-                line = sr.ReadLine();
-
-                if (int.TryParse(line, out int number))
-                {
-                    input.Add(number);
-                }
-                else
-                {
-                    Console.WriteLine("Failed to parse the line as an integer.");
-                }
-            }
-        }
-        catch (Exception)
-        {
-
-            throw;
-        }
-
-        return string.Empty;
+        return File.ReadAllText(path);
     }
 }
