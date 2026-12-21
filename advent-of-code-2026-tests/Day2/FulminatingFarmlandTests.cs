@@ -26,6 +26,8 @@ public class FulminatingFarmlandTests
     [InlineData("roygbv", 11)]
     [InlineData("vbgyor", 30)]
     [InlineData("vvvvvv", 35)]
+    [InlineData("rrbbyy", 32)]
+    [InlineData("rvvvbg", 33)]
     public void FulminatingFarmland_CalculateTotalDistance(string program, int expected)
     {
         var fulminatingFarmland = new FulminatingFarmland(_waypoints);
@@ -34,4 +36,59 @@ public class FulminatingFarmlandTests
 
         Assert.Equal(expected, result);
     }
+
+    [Theory]
+    [InlineData("rybryb", "rrbbyy")]
+    [InlineData("vrvbvg", "rvvvbg")]
+    public void FulminatingFarmland_RearrangeColors(string intialProgram, string rearrangedProgram) 
+    {
+        var fulminatingFarmland = new FulminatingFarmland(_waypoints);
+
+        var newColors = fulminatingFarmland.RearrangeColors(intialProgram);
+
+        Assert.Equal(rearrangedProgram, newColors);
+    }
+
+    [Theory]
+    [InlineData("groovyyoyo", 55)]
+    [InlineData("roygbvroygbvroygbv", 103)]
+    public void FulminatingFarmland_RearrangeColors_ValidateTotalDistance(string intialProgram, int totalDistance)
+    {
+        var fulminatingFarmland = new FulminatingFarmland(_waypoints);
+
+        var newColors = fulminatingFarmland.RearrangeColors(intialProgram);
+        var totalDistanceResult = fulminatingFarmland.CalculateTotalDistance(newColors);
+
+        Assert.Equal(totalDistance, totalDistanceResult);
+    }
+
+    [Theory]
+    [InlineData('o', "vbgyor", 'o')]
+    [InlineData('o', "vbgybr", 'r')]
+    [InlineData('o', "vbgybg", 'v')]
+    [InlineData('o', "bygybg", 'b')]
+    [InlineData('o', "gygygg", 'g')]
+    [InlineData('o', "yyyyyy", 'y')]
+    public void FulminatingFarmland_FindFurthestInstruction(char currentColor, string program, char expected)
+    {
+        var fulminatingFarmland = new FulminatingFarmland(_waypoints);
+
+        char nextColor = fulminatingFarmland.FindNextBestColor(currentColor, program);
+
+        Assert.Equal(expected, nextColor);
+    }
+
+    //[Theory]
+    //[InlineData('o', "roygbv", )]
+
+    //[Theory]
+    //[InlineData('o', 'o', 6)]
+    //public void FulminatingFarmland_MaximizeDistance(char currentPosition, char instruction, int expectedDistance)
+    //{
+    //    var fulminatingFarmland = new FulminatingFarmland(_waypoints);
+
+    //    int distance = fulminatingFarmland.OptimizeDistance(currentPosition, instruction);
+
+    //    Assert.Equal(expectedDistance, distance);
+    //}
 }

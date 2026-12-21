@@ -44,4 +44,52 @@ public class FulminatingFarmland
 
         return File.ReadAllText(path);
     }
+
+    public string RearrangeColors(string program)
+    {
+        string result = string.Empty;
+
+        var redColors = program.Where(c => c == 'r');
+
+        foreach (var instruction in redColors)
+        {
+            result += instruction;
+        }
+
+        char currentColor = 'r';
+
+        //var orangeColors = program.Where(c => c == 'o');
+        //var yellowColors = program.Where(c => c == 'y');
+        //var greenColors = program.Where(c => c == 'g');
+        //var blueColors = program.Where(c => c == 'b');
+        //var violetColors = program.Where(c => c == 'v');
+
+        while (program.Length > 0)
+        {
+            char nextColor = FindNextBestColor(currentColor, program);
+
+            if (nextColor.ToString() != string.Empty)
+            {
+
+                foreach (var color in program.Where(color => color == nextColor))
+                {
+                    result += color;
+                }
+
+                program = program.Replace(nextColor.ToString(), string.Empty);
+            }
+        }
+
+        return result;
+    }
+
+    public char FindNextBestColor(char currentColor, string program)
+    {
+        string recurringSequence = "roygbv";
+
+        if (program.Contains(currentColor))
+            return currentColor;
+
+        return recurringSequence[(recurringSequence.IndexOf(currentColor) + 1) % recurringSequence.Length];
+    }
 }
