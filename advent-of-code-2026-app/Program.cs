@@ -1,12 +1,7 @@
-﻿using advent_of_code_2026_app.Day2;
+﻿using advent_of_code_2026_app.Day3;
 
-const string waypoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
 
-var fulminatingFarmland = new FulminatingFarmland(waypoints);
-string program = fulminatingFarmland.ReadProgram();
 
-string rearrangedProgram = fulminatingFarmland.RearrangeColors(program);
-
-int result = fulminatingFarmland.CalculateTotalDistance(rearrangedProgram);
+int result = 0;
 
 Console.WriteLine($"The result is: {result}");
