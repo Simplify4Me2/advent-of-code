@@ -5,6 +5,8 @@ const string waypoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
 var fulminatingFarmland = new FulminatingFarmland(waypoints);
 string program = fulminatingFarmland.ReadProgram();
 
-int result = fulminatingFarmland.CalculateTotalDistance(program);
+string rearrangedProgram = fulminatingFarmland.RearrangeColors(program);
+
+int result = fulminatingFarmland.CalculateTotalDistance(rearrangedProgram);
 
 Console.WriteLine($"The result is: {result}");

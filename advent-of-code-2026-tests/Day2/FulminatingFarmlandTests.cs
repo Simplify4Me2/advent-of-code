@@ -69,26 +69,14 @@ public class FulminatingFarmlandTests
     [InlineData('o', "bygybg", 'b')]
     [InlineData('o', "gygygg", 'g')]
     [InlineData('o', "yyyyyy", 'y')]
+    [InlineData('v', "vbgyor", 'v')]
+    [InlineData('v', "gbgyor", 'b')]
     public void FulminatingFarmland_FindFurthestInstruction(char currentColor, string program, char expected)
     {
         var fulminatingFarmland = new FulminatingFarmland(_waypoints);
 
-        char nextColor = fulminatingFarmland.FindNextBestColor(currentColor, program);
+        char nextColor = fulminatingFarmland.FindNextFurthestInstruction(currentColor, program);
 
         Assert.Equal(expected, nextColor);
     }
-
-    //[Theory]
-    //[InlineData('o', "roygbv", )]
-
-    //[Theory]
-    //[InlineData('o', 'o', 6)]
-    //public void FulminatingFarmland_MaximizeDistance(char currentPosition, char instruction, int expectedDistance)
-    //{
-    //    var fulminatingFarmland = new FulminatingFarmland(_waypoints);
-
-    //    int distance = fulminatingFarmland.OptimizeDistance(currentPosition, instruction);
-
-    //    Assert.Equal(expectedDistance, distance);
-    //}
 }

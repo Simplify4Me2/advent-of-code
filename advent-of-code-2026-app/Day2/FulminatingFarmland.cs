@@ -49,24 +49,11 @@ public class FulminatingFarmland
     {
         string result = string.Empty;
 
-        var redColors = program.Where(c => c == 'r');
-
-        foreach (var instruction in redColors)
-        {
-            result += instruction;
-        }
-
         char currentColor = 'r';
-
-        //var orangeColors = program.Where(c => c == 'o');
-        //var yellowColors = program.Where(c => c == 'y');
-        //var greenColors = program.Where(c => c == 'g');
-        //var blueColors = program.Where(c => c == 'b');
-        //var violetColors = program.Where(c => c == 'v');
 
         while (program.Length > 0)
         {
-            char nextColor = FindNextBestColor(currentColor, program);
+            char nextColor = FindNextFurthestInstruction(currentColor, program);
 
             if (nextColor.ToString() != string.Empty)
             {
@@ -83,13 +70,23 @@ public class FulminatingFarmland
         return result;
     }
 
-    public char FindNextBestColor(char currentColor, string program)
+    public char FindNextFurthestInstruction(char currentColor, string program)
     {
-        string recurringSequence = "roygbv";
-
         if (program.Contains(currentColor))
             return currentColor;
 
-        return recurringSequence[(recurringSequence.IndexOf(currentColor) + 1) % recurringSequence.Length];
+        string recurringSequence = "roygbv";
+        char furthestColor = currentColor;
+
+        while (!program.Contains(furthestColor))
+        {
+            int currentIndex = recurringSequence.IndexOf(furthestColor);
+            if (currentIndex == 0)
+                furthestColor = recurringSequence[recurringSequence.Length - 1];
+            else
+                furthestColor = recurringSequence[currentIndex - 1];
+        }
+
+        return furthestColor;
     }
 }
