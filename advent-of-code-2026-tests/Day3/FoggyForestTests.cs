@@ -110,9 +110,9 @@ public class FoggyForestTests
 {
     [Theory]
     [ClassData(typeof(ForestMapDataGenerator))]
-    public void FoggyForest_CountSquares(char[][] map, int expected)
+    public void FoggyForest_CountSquareFormations(char[][] map, int expected)
     {
-        int result = FoggyForest.CountSquares(map);
+        int result = FoggyForest.CountSquareFormations(map);
 
         Assert.Equal(expected, result);
     }
